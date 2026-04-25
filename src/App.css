@@ -1,38 +1,126 @@
-.App {
-  text-align: center;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f0f1a;
+  color: #e0e0e0;
   min-height: 100vh;
+}
+
+.app { min-height: 100vh; }
+
+.header {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 1px solid #2a2a4a;
+}
+
+.header h1 { font-size: 2rem; color: #a78bfa; margin-bottom: 0.5rem; }
+.subtitle { color: #888; margin-bottom: 1rem; }
+
+.btn {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: opacity 0.2s;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:hover:not(:disabled) { opacity: 0.85; }
+
+.btn-connect { background: #7c3aed; color: white; font-size: 1rem; padding: 0.8rem 2rem; }
+.btn-submit  { background: #2563eb; color: white; width: 100%; margin-top: 0.5rem; }
+.btn-approve { background: #16a34a; color: white; }
+.btn-revoke  { background: #d97706; color: white; }
+.btn-execute { background: #7c3aed; color: white; }
+
+.account-badge {
+  display: inline-block;
+  background: #1e3a2f;
+  color: #4ade80;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.container {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 1rem;
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.card h2 { margin-bottom: 1rem; color: #a78bfa; font-size: 1.1rem; }
+
+.owner-row {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #2a2a4a;
+  font-size: 0.85rem;
+}
+.owner-num { color: #888; min-width: 60px; }
+.owner-addr { font-family: monospace; color: #cbd5e1; flex: 1; word-break: break-all; }
+.you-badge {
+  background: #7c3aed;
   color: white;
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.75rem;
 }
 
-.App-link {
-  color: #61dafb;
+.input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.8rem;
+  background: #0f0f1a;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  color: #e0e0e0;
+  font-size: 0.95rem;
 }
+.input:focus { outline: none; border-color: #7c3aed; }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.tx-card {
+  background: #0f0f1a;
+  border: 1px solid #2a2a4a;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.tx-card.executed { opacity: 0.6; }
+.tx-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+.tx-id { font-weight: 700; color: #a78bfa; }
+.tx-status.pending { color: #f59e0b; }
+.tx-status.done { color: #4ade80; }
+.tx-card p { font-size: 0.88rem; margin: 0.2rem 0; color: #94a3b8; }
+.tx-card p strong { color: #e0e0e0; }
+.tx-actions { display: flex; gap: 0.5rem; margin-top: 0.8rem; flex-wrap: wrap; }
+
+.empty { color: #555; font-style: italic; }
+.welcome { text-align: center; padding: 4rem; color: #555; font-size: 1.1rem; }
+
+.overlay {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: #7c3aed;
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(124,58,237,0.4);
 }
